@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Validation History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .history-card{
+            background:white;
+            max-width:1200px;
+            margin:30px auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .page-title{
+            text-align:center;
+            color:#1E40AF;
+            margin-bottom:25px;
+        }
+
+        .top-actions{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            flex-wrap:wrap;
+            gap:15px;
+            margin-bottom:25px;
+        }
+
+        .search-form{
+            display:flex;
+            gap:10px;
+        }
+
+        .search-form input{
+            padding:10px;
+            width:250px;
+            border:1px solid #CBD5E1;
+            border-radius:8px;
+        }
+
+        .btn{
+            padding:10px 18px;
+            border:none;
+            border-radius:8px;
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+        .search-btn{
+            background:#2563EB;
+        }
+
+        .download-btn{
+            background:#22C55E;
+            text-decoration:none;
+            display:inline-block;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        th{
+            background:#2563EB;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:12px;
+            border:1px solid #E2E8F0;
+            text-align:center;
+        }
+
+        tr:nth-child(even){
+            background:#F8FAFC;
+        }
+
+        .approved{
+            color:#22C55E;
+            font-weight:bold;
+        }
+
+        .review{
+            color:#F97316;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% include 'header.html' %}
+{% include 'sidebar.html' %}
+
+<div class="content">
+
+    <div class="history-card">
+
+        <h2 class="page-title">
+            Validation History
+        </h2>
+
+        <div class="top-actions">
+
+            <form method="GET" class="search-form">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search BMR File..."
+                    value="{{ search }}">
+
+                <button
+                    type="submit"
+                    class="btn search-btn">
+
+                    Search
+
+                </button>
+
+            </form>
+
+            <a href="/download-history"
+               class="download-btn btn">
+
+                Download History
+
+            </a>
+
+        </div>
+
+        <table>
+
+            <tr>
+                <th>Date</th>
+                <th>BMR File</th>
+                <th>Artwork File</th>
+                <th>Status</th>
+                <th>Matches</th>
+                <th>Mismatches</th>
+            </tr>
+
+            {% for row in history_data %}
+
+            <tr>
+
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td>{{ row[2] }}</td>
+
+                <td>
+
+                    {% if row[3] == "APPROVED" %}
+                        <span class="approved">
+                            ✅ APPROVED
+                        </span>
+                    {% else %}
+                        <span class="review">
+                            ⚠ REVIEW REQUIRED
+                        </span>
+                    {% endif %}
+
+                </td>
+
+                <td>{{ row[4] }}</td>
+                <td>{{ row[5] }}</td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+{% include 'footer.html' %}
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.querySelector(".sidebar");
+
+if(menuBtn){
+    menuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+    });
+}
+
+</script>
+
+</body>
+</html>

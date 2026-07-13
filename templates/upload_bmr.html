@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Upload BMR</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .upload-card{
+            background:white;
+            width:500px;
+            margin:80px auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+            text-align:center;
+        }
+
+        .upload-card h2{
+            color:#1E40AF;
+        }
+
+        input[type="file"]{
+            width:100%;
+            padding:10px;
+            margin-top:15px;
+        }
+
+        .upload-btn{
+            margin-top:20px;
+            width:100%;
+            padding:12px;
+            background:#1E40AF;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        .upload-btn:hover{
+            background:#2563EB;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% include 'header.html' %}
+{% include 'sidebar.html' %}
+
+<div class="content">
+
+    <div class="upload-card">
+
+        <h2>Upload BMR</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <input type="file" name="bmr_file" required>
+
+            <button type="submit" class="upload-btn">
+                Upload BMR
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% include 'footer.html' %}
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.querySelector(".sidebar");
+
+if(menuBtn){
+    menuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+    });
+}
+
+</script>
+
+</body>
+</html>

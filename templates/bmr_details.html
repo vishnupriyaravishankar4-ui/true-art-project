@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>BMR Details</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .details-card{
+            background:white;
+            max-width:1000px;
+            margin:30px auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .page-title{
+            text-align:center;
+            color:#1E40AF;
+            margin-bottom:20px;
+        }
+
+        .file-info{
+            background:#F8FAFC;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:25px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:15px;
+        }
+
+        th{
+            background:#2563EB;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:12px;
+            border:1px solid #E2E8F0;
+        }
+
+        tr:nth-child(even){
+            background:#F8FAFC;
+        }
+
+        .actions{
+            margin-top:25px;
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            text-decoration:none;
+        }
+
+        .btn button{
+            padding:12px 22px;
+            border:none;
+            border-radius:8px;
+            color:white;
+            cursor:pointer;
+            font-weight:600;
+        }
+
+        .btn-dashboard button{
+            background:#2563EB;
+        }
+
+        .btn-artwork button{
+            background:#06B6D4;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% include 'header.html' %}
+{% include 'sidebar.html' %}
+
+<div class="content">
+
+    <div class="details-card">
+
+        <h2 class="page-title">
+            BMR Details
+        </h2>
+
+        <div class="file-info">
+
+            <p>
+                <strong>Uploaded File:</strong>
+                {{ filename }}
+            </p>
+
+        </div>
+
+        <table>
+
+            <tr>
+                <th>Field</th>
+                <th>Value</th>
+            </tr>
+
+            {% for field, value in bmr_data.items() %}
+
+            <tr>
+                <td>{{ field }}</td>
+                <td>{{ value }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <div class="actions">
+
+            <a href="/" class="btn btn-dashboard">
+                <button>
+                    ← Dashboard
+                </button>
+            </a>
+
+            <a href="/upload-artwork" class="btn btn-artwork">
+                <button>
+                    🖼 Upload Artwork
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'footer.html' %}
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.querySelector(".sidebar");
+
+if(menuBtn){
+    menuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+    });
+}
+
+</script>
+
+</body>
+</html>

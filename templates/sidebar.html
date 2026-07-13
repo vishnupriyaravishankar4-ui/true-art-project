@@ -1,0 +1,31 @@
+<!-- templates/sidebar.html -->
+
+<div class="sidebar">
+
+    <a href="/" class="active">
+        🏠 Dashboard
+    </a>
+
+    <a href="/upload-bmr">
+        📄 Upload BMR
+    </a>
+
+    <a href="/upload-artwork">
+        🖼 Upload Artwork
+    </a>
+
+    <a href="/history">
+        📜 Validation History
+    </a>
+
+    <div class="sidebar-footer">
+
+        <img
+            src="{{ url_for('static', filename='images/true_art_logo.png') }}"
+            class="sidebar-logo">
+
+        <p>"Verify. Validate. Perfect."</p>
+
+    </div>
+
+</div>

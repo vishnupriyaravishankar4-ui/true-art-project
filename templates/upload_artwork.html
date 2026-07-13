@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Upload Artwork</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .upload-card{
+            background:white;
+            width:550px;
+            margin:80px auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+            text-align:center;
+        }
+
+        .upload-card h2{
+            color:#1E40AF;
+            margin-bottom:25px;
+        }
+
+        .form-group{
+            margin-bottom:20px;
+            text-align:left;
+        }
+
+        .form-group label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:600;
+            color:#334155;
+        }
+
+        input[type="file"]{
+            width:100%;
+            padding:10px;
+        }
+
+        .upload-btn{
+            width:100%;
+            padding:12px;
+            background:#06B6D4;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:15px;
+            font-weight:600;
+        }
+
+        .upload-btn:hover{
+            background:#0891B2;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% include 'header.html' %}
+{% include 'sidebar.html' %}
+
+<div class="content">
+
+    <div class="upload-card">
+
+        <h2>Upload Artwork</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="form-group">
+
+                <label>
+                    Select Artwork File
+                </label>
+
+                <input
+                    type="file"
+                    name="artwork_file"
+                    required>
+
+            </div>
+
+            <button
+                type="submit"
+                class="upload-btn">
+
+                Upload Artwork
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% include 'footer.html' %}
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.querySelector(".sidebar");
+
+if(menuBtn){
+    menuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+    });
+}
+
+</script>
+
+</body>
+</html>

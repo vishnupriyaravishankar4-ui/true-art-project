@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Validation Report</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        .report-card{
+            background:white;
+            max-width:1100px;
+            margin:30px auto;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .page-title{
+            text-align:center;
+            color:#1E40AF;
+            margin-bottom:25px;
+        }
+
+        .file-info{
+            background:#F8FAFC;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:20px;
+        }
+
+        .status-approved{
+            background:#DCFCE7;
+            border-left:6px solid #22C55E;
+            padding:20px;
+            border-radius:10px;
+            margin-bottom:25px;
+        }
+
+        .status-review{
+            background:#FEF3C7;
+            border-left:6px solid #F59E0B;
+            padding:20px;
+            border-radius:10px;
+            margin-bottom:25px;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:20px;
+        }
+
+        th{
+            background:#2563EB;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            border:1px solid #E2E8F0;
+            padding:12px;
+            text-align:center;
+        }
+
+        .match{
+            color:#22C55E;
+            font-weight:bold;
+        }
+
+        .mismatch{
+            color:#EF4444;
+            font-weight:bold;
+        }
+
+        .summary{
+            margin-top:25px;
+            background:#F8FAFC;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        .action-buttons{
+            margin-top:25px;
+            display:flex;
+            justify-content:center;
+            gap:15px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            text-decoration:none;
+        }
+
+        .btn button{
+            padding:12px 22px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-weight:600;
+            color:white;
+        }
+
+        .btn-dashboard button{
+            background:#2563EB;
+        }
+
+        .btn-download button{
+            background:#22C55E;
+        }
+
+        .btn button:hover{
+            opacity:0.9;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% include 'header.html' %}
+{% include 'sidebar.html' %}
+
+<div class="content">
+
+    <div class="report-card">
+
+        <h2 class="page-title">
+            Validation Report
+        </h2>
+
+        <div class="file-info">
+
+            <p>
+                <strong>BMR File:</strong>
+                {{ bmr_file }}
+            </p>
+
+            <p>
+                <strong>Artwork File:</strong>
+                {{ artwork_file }}
+            </p>
+
+            <p>
+                <strong>Validation ID:</strong>
+                    {{ validation_id }}
+            </p>
+
+            <p>
+                <strong>Generated On:</strong>
+                {{ validation_time }}
+            </p>
+
+        </div>
+
+        {% if validation_status == "APPROVED" %}
+
+        <div class="status-approved">
+
+            <h3>✅ Validation Approved</h3>
+
+            <p><strong>Status:</strong> {{ validation_status }}</p>
+
+            <p><strong>Total Matches:</strong> {{ matches }}</p>
+
+            <p><strong>Total Mismatches:</strong> {{ mismatches }}</p>
+
+        </div>
+
+        {% else %}
+
+        <div class="status-review">
+
+            <h3>⚠ Review Required</h3>
+
+            <p><strong>Status:</strong> {{ validation_status }}</p>
+
+            <p><strong>Total Matches:</strong> {{ matches }}</p>
+
+            <p><strong>Total Mismatches:</strong> {{ mismatches }}</p>
+
+        </div>
+
+        {% endif %}
+
+        <table>
+
+            <tr>
+                <th>Field</th>
+                <th>BMR Value</th>
+                <th>Artwork Value</th>
+                <th>Status</th>
+            </tr>
+
+            {% for row in results %}
+
+            <tr>
+
+                <td>{{ row.field }}</td>
+
+                <td>{{ row.bmr }}</td>
+
+                <td>{{ row.artwork }}</td>
+
+                <td>
+
+                    {% if row.status == "Match" %}
+
+                    <span class="match">
+                        ✅ Match
+                    </span>
+
+                    {% elif row.status == "Not Found" %}
+
+                    <span style="color:#64748B;font-weight:bold;">
+                        ⚪ Not Found
+                    </span>
+
+                    {% else %}
+
+                    <span class="mismatch">
+                        ❌ Mismatch
+                    </span>
+
+                    {% endif %}
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <div class="summary">
+
+            <h3>Validation Summary</h3>
+
+            <p>✅ Total Matches: {{ matches }}</p>
+
+            <p>❌ Total Mismatches: {{ mismatches }}</p>
+
+            <p>⚪ Total Not Found: {{ not_found }}</p>
+
+            <p>📄 Validation Status: {{ validation_status }}</p>
+
+        </div>
+
+        <div class="summary-card">
+            <h3>Barcode Information</h3>
+
+            <p>
+                <strong>Detected Barcode:</strong>
+                {{ artwork_barcode if artwork_barcode else "No barcode detected" }}
+            </p>
+        </div>
+
+        <div class="action-buttons">
+
+            <a href="/" class="btn btn-dashboard">
+                <button>
+                    ← Dashboard
+                </button>
+            </a>
+
+            <a href="/download-report" class="btn btn-download">
+                <button>
+                    📄 Download PDF Report
+                </button>
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'footer.html' %}
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.querySelector(".sidebar");
+
+if(menuBtn){
+    menuBtn.addEventListener("click", () => {
+        sidebar.classList.toggle("active");
+    });
+}
+
+</script>
+
+</body>
+</html>
