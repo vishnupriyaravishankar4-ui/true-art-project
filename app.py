@@ -212,6 +212,11 @@ def upload_bmr():
                 file.filename
             )
 
+            os.makedirs(
+                os.path.dirname(filepath),
+                exist_ok=True
+            )
+
             file.save(filepath)
 
             uploaded_filename = file.filename
